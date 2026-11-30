@@ -15,23 +15,23 @@ export const config: ToolConfig = {
   faq: [
     {
       q: 'Which size does this extract from the ICO?',
-      a: 'The largest available size. ICO files are containers that hold multiple resolutions — typically 16×16, 32×32, 48×48, 64×64, and 128×128. This tool always picks the highest-resolution image, giving you the best starting point for editing or resizing.',
+      a: 'It extracts the <strong>largest available size</strong>. ICO files are containers that hold several resolutions (16×16, 32×32, 48×48, 64×64, 128×128), and this tool always selects the <strong>highest available resolution</strong>, which can then be edited or rescaled as desired.',
     },
     {
       q: 'Why would I convert an ICO to PNG?',
-      a: 'Common reasons: editing an icon in Photoshop, Figma, or any tool that doesn\'t support ICO; using a Windows application icon as a web image; extracting a high-resolution version of an icon for print or large-format use; or converting a company logo extracted from a .exe into an editable PNG.',
+      a: 'Common reasons to use this tool: You are editing an icon in <strong>Photoshop, Figma, Sketch</strong>, or another tool that does not support ICO; You are using a <strong>Windows application icon as a web icon</strong>; You are looking for the <strong>highest resolution version of an icon</strong> to print or use at large sizes; You have extracted a company logo from a <strong>.exe file</strong> and would like to edit a PNG version of it.',
     },
     {
       q: 'Can I batch convert ICO files?',
-      a: 'Yes. Drop as many .ico files as you need. Each produces one PNG — the largest size from that ICO\'s container. Download all results as a ZIP.',
+      a: 'Yes, you can add <strong>as many .ico files as you need</strong>. Each .ico file will be converted to one PNG file. The <strong>largest size</strong> from the different images in the ICO file will be chosen for the PNG file. All resulting files can be <strong>downloaded as a ZIP file</strong>.',
     },
     {
       q: 'What if my ICO file contains BMP data instead of PNG?',
-      a: 'Older ICO files store images as BMP data rather than PNG. This tool handles both formats automatically — BMP-format ICO entries are converted to PNG via the browser\'s built-in canvas renderer, so the output is always a valid PNG regardless of how the ICO was built.',
+      a: '<strong>BMP-formatted ICO files are supported</strong> and converted to PNG automatically using the browser\'s built-in <strong>canvas renderer</strong> for the conversion. So, the output will always be <strong>valid PNG files</strong>, even if the input ICO file was created with BMP images.',
     },
     {
       q: 'Are my files uploaded to a server?',
-      a: 'Never. Everything runs in your browser. Your .ico files never leave your device.',
+      a: 'No. <strong>Everything runs in your browser</strong>. Your .ico files <strong>never leave your device</strong>.',
     },
   ],
 
