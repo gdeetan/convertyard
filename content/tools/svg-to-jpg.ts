@@ -56,23 +56,23 @@ export const config: ToolConfig = {
   faq: [
     {
       q: 'Are my SVG files uploaded to convert them?',
-      a: 'No. Conversion uses your browser\'s Canvas API. Your SVGs never leave your device.',
+      a: 'No. The conversion happens in your browser using the <strong>Canvas API</strong>, so <strong>nothing is uploaded</strong> to an unknown server.',
     },
     {
       q: 'What resolution does the JPG come out at?',
-      a: 'The output resolution depends on the scale multiplier or custom width you set. At 2× scale, a 500×500px SVG produces a 1000×1000px JPG. SVGs are vector — they can be rasterised at any resolution without loss. Set the Custom Width field to a specific pixel dimension if you need an exact output size for social media or a template.',
+      a: 'The output resolution is determined by the <strong>Scale Multiplier</strong> or <strong>Custom Width</strong> field. For example, a 500×500px SVG set to <strong>2× scale</strong> will be exported as a <strong>1000×1000px JPG</strong>. As SVGs are vector graphics, they can be rasterized at <strong>any resolution without any quality loss</strong>. You can use the Custom Width field to specify a particular output size in pixels, for example, for social media or a template.',
     },
     {
       q: 'Why JPG instead of PNG when exporting from SVG?',
-      a: 'JPG produces smaller files for large rasterised illustrations, which makes it better for blog thumbnails and social previews where every kilobyte affects page load. Use PNG instead if you need a transparent background — JPG does not support transparency.',
+      a: 'JPG files are <strong>very small for large rasterized images</strong>. This makes JPG a better choice for things like <strong>blog post thumbnails</strong> or <strong>social media previews</strong>. PNG files are better for images that require a <strong>transparent background</strong>. JPG files <strong>do not support transparency</strong>.',
     },
     {
       q: 'What colour fills the SVG background in the JPG?',
-      a: 'White (#ffffff) by default. You can change this with the Background colour picker. If your SVG is designed for a dark page, set the background to match so the thumbnail looks correct when displayed in isolation.',
+      a: '<strong>White (#ffffff)</strong> is the default color for the background in SVG thumbnails. The <strong>Background color picker</strong> is used to change this for thumbnail SVGs to be displayed in isolation on a <strong>dark page</strong>.',
     },
     {
       q: 'My SVG uses web fonts — will they render correctly in the JPG?',
-      a: 'Only if the fonts are embedded in the SVG as base64 data. SVGs that reference external font files (Google Fonts, CDN fonts) typically render with a browser fallback font instead. Embed the font in the SVG before converting, or convert text to outlines in your design tool.',
+      a: 'This only applies if the fonts in your SVG are <strong>embedded as base64 data</strong>. SVGs using external fonts (such as Google Fonts or CDN fonts) will typically render these with the <strong>browser\'s fallback font</strong>. <strong>Embed the font</strong> in your SVG or <strong>change the text to outlines</strong> in your design app before converting to SVG.',
     },
   ],
   relatedTools: ['svg-to-png', 'svg-to-webp', 'jpg-to-webp'],
