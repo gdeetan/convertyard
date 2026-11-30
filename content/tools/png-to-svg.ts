@@ -114,23 +114,23 @@ export const config: ToolConfig = {
   faq: [
     {
       q: 'Are my PNG files uploaded so I can convert them?',
-      a: 'No. The Vectorization script runs entirely in your browser using JavaScript. Nothing leaves the browser, so you can safely convert client files.',
+      a: 'No, it <strong>runs within your browser via JavaScript</strong>. You don\'t send any files off. It\'s <strong>safe to use for your clients</strong>.',
     },
     {
       q: 'Is PNG-to-SVG conversion lossless?',
-      a: 'No. This is a form of raster-to-vector tracing. It attempts to reproduce the PNG as SVG paths. Simple logos and icons trace very well. But photographs and other complex, finely detailed illustrations tend to produce terrible, messy SVGs with thousands of tiny paths, which aren\'t useful for most web or print work.',
+      a: 'No, the <strong>Vectorization tool</strong> creates SVGs by <strong>tracing a raster PNG</strong> (a screenshot or simple image). <strong>Logos with simple colors and icons work well</strong>. However, complex pictures with fine details will result in huge, ugly SVGs consisting of <strong>thousands of small paths</strong>, which are not really useful for web or print design.',
     },
     {
       q: 'Why does my vectorized logo have rough or jagged edges?',
-      a: 'Anti-aliasing in the original PNG image makes edge pixels near-transparent, leading to rough outlines. Turn on the Edge smoothing option — it snaps those partial-alpha edge pixels to fully opaque or fully transparent so the tracer sees a clean boundary. Medium and High also trace at 2× resolution for smoother curves. You can further tune the result by increasing the Line threshold slider and decreasing the Number of colors.',
+      a: 'PNG uses <strong>anti-aliasing</strong> on the edges, making the edge pixels partially transparent, thus making the outlines look somewhat rough. Turning on the <strong>Edge smoothing</strong> option makes the tracer snap these <strong>partial-alpha edge pixels</strong> to fully opaque or fully transparent (black or white). Medium and High quality also trace at <strong>2× resolution</strong> to help trace smoother curves. You can also tweak the tracing by increasing the <strong>Line threshold</strong> slider and decreasing the <strong>Number of colors</strong>.',
     },
     {
       q: 'Will it vectorize a photo?',
-      a: 'We test this on a range of images, including logos, icons, line artwork, QR codes, and scanned signatures. Photos will attempt to trace the images, but they will produce thousands of tiny colored paths trying to approximate the image\'s pixels. Such traced images are not very useful and generally not scalable.',
+      a: 'I have tested this with a variety of images: <strong>logos, icons, line drawings, QR codes, scanned signatures</strong>. Photos will attempt to trace the image but result in <strong>thousands of very small colored paths</strong> all trying to draw the same image\'s pixels. Such traced images are <strong>not very useful and generally not scalable</strong>.',
     },
     {
       q: 'Is the output SVG editable in Inkscape or a vector editor?',
-      a: 'Yes. The output is standard SVG path data that you can open in any vector editor (e.g., Inkscape, Figma). However, a complex trace with thousands of small colored lines can create thousands of tiny paths, which can be tedious to edit. Simplifying the input image before tracing it will generally produce easier-to-edit SVGs with fewer paths.',
+      a: 'Yes. What you get is <strong>standard SVG path data</strong>. However, a complex tracing of a thousand or more very small, differently colored lines will result in <strong>thousands of very small paths</strong> that can be tedious to edit. <strong>Simplifying the original image before tracing</strong> will, in general, result in much easier-to-edit SVGs with fewer paths.',
     },
   ],
 
