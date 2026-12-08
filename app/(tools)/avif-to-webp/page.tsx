@@ -11,176 +11,130 @@ export default function Page() {
       afterHowItWorks={
         <section className="mt-4">
           <p className="mt-4 text-base text-fg-muted">
-            Important note: choosing the{' '}
+            One note: using{' '}
             <strong className="text-fg">lossless mode</strong> may result in a{' '}
             <strong className="text-fg">larger file size</strong>, which is a
             trade-off you must consider.
           </p>
 
           <h2 className="mt-10 text-2xl font-semibold text-fg">
-            What is AVIF?
+            What is WebP?
           </h2>
 
           <p className="mt-4 text-base text-fg-muted">
-            <strong className="text-fg">AVIF</strong> (or{' '}
-            <strong className="text-fg">AV1 Image File Format</strong>) was
-            released in <strong className="text-fg">2019</strong> by the{' '}
-            <strong className="text-fg">Alliance for Open Media</strong>{' '}
-            (founded by Google, Apple, Microsoft, Mozilla, Netflix, Amazon,
-            Intel — basically the major tech companies) and is aimed at
-            creating an image format that has{' '}
-            <strong className="text-fg">modern features</strong>{' '}
-            (alpha-transparency, HDR, etc.) without the bloat (much smaller
-            than a comparable JPG format).
+            WebP was developed by <strong className="text-fg">Google</strong>{' '}
+            and uses <strong className="text-fg">VP8 compression</strong> (this
+            is Google&rsquo;s open-source video codec) and was launched in{' '}
+            <strong className="text-fg">2010</strong> with the ambitious goal of
+            replacing JPEG, PNG, and GIF on the web.
           </p>
 
           <p className="mt-4 text-base text-fg-muted">
-            Based on my tests, AVIF offers{' '}
-            <strong className="text-fg">better compression than WebP</strong>{' '}
-            (between <strong className="text-fg">6 and 35%</strong>, depending
-            on the quality setting), plus{' '}
-            <strong className="text-fg">transparency</strong>,{' '}
-            <strong className="text-fg">HDR</strong>,{' '}
-            <strong className="text-fg">wider color gamuts</strong>, and{' '}
-            <strong className="text-fg">lossless mode</strong>. This format has
-            slowly gained browser support, such as Chrome, Firefox, and Safari.
+            The WebP format delivers images that are roughly{' '}
+            <strong className="text-fg">25–85% smaller</strong> than the
+            comparable JPEG image without sacrificing image quality. One
+            advantage it has over JPG is that it supports both{' '}
+            <strong className="text-fg">lossy and lossless compression</strong>,{' '}
+            <strong className="text-fg">transparency (alpha channel)</strong>,
+            and <strong className="text-fg">short animations</strong> — things
+            JPEG couldn&rsquo;t do. By 2022, every major browser supported it,
+            and it became the de facto modern image format for the web.
           </p>
 
           <h2 className="mt-10 text-2xl font-semibold text-fg">
-            WebP vs AVIF — Differences Explained
+            AVIF vs WebP — Differences Explained
           </h2>
 
           <p className="mt-4 text-base text-fg-muted">
-            WebP and AVIF are{' '}
-            <strong className="text-fg">next-generation image formats</strong>{' '}
-            that offer better compression than a legacy JPG file. While both
-            are excellent at image compression, there are several differences
-            that you should note.
+            AVIF and WebP were developed as replacements for JPEG, with more
+            efficient image encoding to keep file sizes down while still
+            supporting modern features like{' '}
+            <strong className="text-fg">alpha transparency</strong>. The
+            difference is how each file type compresses the image and how it
+            affects quality.
           </p>
 
           <p className="mt-4 text-base text-fg-muted">
-            <strong className="text-fg">Google</strong> developed and released{' '}
-            <strong className="text-fg">WebP in 2010</strong>, and it has been
-            the benchmark for modern image compression for over a decade. It
-            offers the best of both worlds. It{' '}
-            <strong className="text-fg">encodes quickly</strong> and offers
-            better compression than the JPG format (between{' '}
-            <strong className="text-fg">25% and 80%</strong>). And since
-            it&rsquo;s been out there for over a decade, it has{' '}
+            AVIF was developed around nine years after WebP, using a more
+            efficient compression algorithm. At the same quality,{' '}
             <strong className="text-fg">
-              universal support across different browsers, image editors, and
-              Content Management Systems (CMS)
+              AVIF files are 20–50% smaller than WebP
             </strong>
-            . If you want the best compatibility while still getting maximum
-            compression, then WebP is the obvious choice.
+            . When compressing images heavily (like for thumbnails and small
+            images), AVIF preserves details that WebP doesn&rsquo;t. This is
+            especially important for photographers and designers.
           </p>
 
           <p className="mt-4 text-base text-fg-muted">
-            AVIF was released{' '}
-            <strong className="text-fg">9 years after WebP</strong> and offers
-            better compression compared to WebP thanks to its enhancements. For
-            comparable images,{' '}
-            <strong className="text-fg">
-              AVIF can be 6 to 35% smaller than a WebP
-            </strong>{' '}
-            depending on the quality settings. There isn&rsquo;t much
-            difference in image quality, but it&rsquo;s more evident in photos
-            with lots of{' '}
-            <strong className="text-fg">
-              gradients, skin tones, and texture details
-            </strong>{' '}
-            if you compress it aggressively (meaning you lower the quality
-            below 50 or 60%). AVIF supports several enhancements over WebP,
-            including <strong className="text-fg">HDR support</strong> and{' '}
-            <strong className="text-fg">wide color gamut</strong>.
+            However, it comes at the cost of{' '}
+            <strong className="text-fg">encoding speed</strong>. AVIF encoding
+            is approximately{' '}
+            <strong className="text-fg">5–10&times; slower than WebP</strong>.
+            You won&rsquo;t notice it when converting one file, but it matters
+            if you&rsquo;re trying to convert hundreds of images in a browser
+            tool — WebP encodes faster than AVIF. If file size is your primary
+            concern and your tool supports it, I&rsquo;d still recommend WebP
+            for most web usage.
           </p>
 
           <p className="mt-4 text-base text-fg-muted">
-            While AVIF can encode smaller images compared to WebP, the{' '}
-            <strong className="text-fg">encoding process will take longer</strong>
-            . This could be the deciding factor if you&rsquo;re in a time
-            crunch. For smaller batches of images under 50, that shouldn&rsquo;t
-            be an issue, but if you&rsquo;re working with{' '}
-            <strong className="text-fg">hundreds of images</strong>, it will
-            take much longer to finish the conversion.
+            <strong className="text-fg">
+              AVIF is better when you need the best image quality at the
+              smallest possible sizes
+            </strong>
+            , but for bulk conversions when you want faster encoding, go with
+            WebP.
           </p>
 
           <h3 className="mt-10 text-lg font-semibold text-fg">Side-by-side</h3>
 
           <ul className="mt-4 space-y-2 text-base text-fg-muted">
             <li>
-              <strong className="text-fg">File size:</strong> Generally around{' '}
-              <strong className="text-fg">6–35% smaller than WebP</strong>{' '}
-              (depending on the quality you choose). Significantly smaller than
-              JPEG.
+              <strong className="text-fg">File size:</strong> AVIF images are
+              roughly <strong className="text-fg">6–35% smaller</strong> than
+              comparable WebP images at the same quality (based on my tests). AVIF files are also
+              smaller than the equivalent JPEG photograph.
             </li>
             <li>
-              <strong className="text-fg">Compression quality:</strong> AVIF
-              holds up a bit better (less{' '}
-              <strong className="text-fg">blockiness</strong>,{' '}
-              <strong className="text-fg">ringing</strong>, etc.), especially
-              when compressing{' '}
-              <strong className="text-fg">skin tones</strong>,{' '}
-              <strong className="text-fg">fine textures</strong>, and{' '}
-              <strong className="text-fg">gradient images</strong> at higher
-              compression settings.
+              <strong className="text-fg">Compression quality:</strong> AVIF is
+              better on gradients, skin tones, and fine textures when
+              compressing heavily. WebP will have more compression artifacts in
+              these situations.
             </li>
             <li>
               <strong className="text-fg">HDR and wide color gamut:</strong>{' '}
-              AVIF can capture{' '}
-              <strong className="text-fg">HDR</strong> and{' '}
-              <strong className="text-fg">wide color gamut</strong> images,
-              while WebP tops out at{' '}
-              <strong className="text-fg">8-bit per channel</strong> and the{' '}
-              <strong className="text-fg">sRGB color space</strong>.
+              AVIF is optimized for HDR and wide color gamut content, while WebP
+              is not.
             </li>
             <li>
-              <strong className="text-fg">Transparency:</strong> Both formats
-              support <strong className="text-fg">alpha transparency</strong>.
+              <strong className="text-fg">Transparency:</strong> Both support
+              it.
             </li>
             <li>
-              <strong className="text-fg">Animation:</strong>{' '}
+              <strong className="text-fg">Animation:</strong> AVIF also has
+              animation support; however, it&rsquo;s not as widely used as{' '}
               <Link href="/webp-to-avif/" className="underline hover:text-fg">
-                WebP
-              </Link>{' '}
-              has broader support for animations, as AVIF lacks substantial
-              adoption in many image editing software. WebP is currently{' '}
-              <strong className="text-fg">
-                more suitable for animations
-              </strong>{' '}
-              in most use cases.
+                WebP animations
+              </Link>
+              .
             </li>
             <li>
-              <strong className="text-fg">Browser support:</strong> WebP is
-              supported in all modern browsers (from{' '}
-              <strong className="text-fg">Chrome 23</strong>,{' '}
-              <strong className="text-fg">Firefox 65</strong>,{' '}
-              <strong className="text-fg">Safari 14</strong>), while AVIF
-              support in Chrome, Firefox, and Safari is limited to versions{' '}
-              <strong className="text-fg">85</strong>,{' '}
-              <strong className="text-fg">93</strong>, and{' '}
-              <strong className="text-fg">16</strong>, respectively.
+              <strong className="text-fg">Browser support:</strong> Chrome,
+              Firefox, and Safari 16+ have native AVIF support, while WebP has
+              a bit broader support (AVIF is coming with the next Safari update;
+              WebP is supported in Safari 14–15).
             </li>
             <li>
-              <strong className="text-fg">Encoding speed:</strong> WebP images
-              are <strong className="text-fg">faster to encode</strong> than
-              AVIF, which can be{' '}
-              <strong className="text-fg">computationally expensive</strong> and
-              take a few seconds or more to encode a single image (this can
-              become an issue if you&rsquo;re working with{' '}
-              <strong className="text-fg">
-                server-side pipelines or converting batches of 500 or more
-                high-resolution images
-              </strong>
-              ).
+              <strong className="text-fg">Encoding speed:</strong> WebP is
+              relatively fast at encoding; AVIF encoding can take a few seconds
+              per file.
             </li>
             <li>
-              <strong className="text-fg">Software support:</strong> WebP has{' '}
-              <strong className="text-fg">wide support</strong> in image editing
-              and content management software. AVIF support is getting there,
-              but it still has some ways to go before it is{' '}
-              <strong className="text-fg">universally supported</strong> like
-              WebP is.
+              <strong className="text-fg">Software availability:</strong> AVIF
+              will become increasingly available as the popularity of web images
+              encoded with AVIF increases. Some image editors are not compatible
+              with AVIF files because they haven&rsquo;t been updated to support
+              it yet.
             </li>
           </ul>
         </section>
