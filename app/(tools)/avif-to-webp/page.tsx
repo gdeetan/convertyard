@@ -91,8 +91,8 @@ export default function Page() {
           <ul className="mt-4 space-y-2 text-base text-fg-muted">
             <li>
               <strong className="text-fg">File size:</strong> AVIF images are
-              roughly <strong className="text-fg">20–85% smaller</strong> than
-              comparable WebP images at the same quality. AVIF files are also
+              roughly <strong className="text-fg">6–35% smaller</strong> than
+              comparable WebP images at the same quality (based on my tests). AVIF files are also
               smaller than the equivalent JPEG photograph.
             </li>
             <li>
