@@ -78,19 +78,19 @@ export const config: ToolConfig = {
     },
     {
       q: 'Why convert AVIF to WebP?',
-      a: 'AVIF is the newer format with slightly better compression, but WebP has broader software support — particularly in image editing apps, CMS platforms, and CDNs that predate 2022. Convert to WebP when a service accepts WebP but not AVIF.',
+      a: 'WebP has <strong>broader app, CMS, and CDN support</strong> (most of which haven\'t upgraded to AVIF since its introduction in <strong>2022</strong>). If a service <strong>supports WebP but not AVIF</strong>, deliver WebP.',
     },
     {
       q: 'What is the actual difference between AVIF and WebP?',
-      a: 'AVIF achieves 10–20% better compression than WebP at equal quality, supports HDR and wide color gamut, and is based on AV1. WebP is faster to encode, has wider tool support, and has been around since 2010. For browser delivery both are excellent; for software compatibility WebP wins.',
+      a: 'AVIF, at a given quality level, achieves compression gains of <strong>6–35% over WebP</strong>. It supports <strong>HDR and wider color gamuts</strong>, and is based on the <strong>AV1 codec</strong>. WebP is <strong>quicker to encode</strong>, available in more tools, and has been around since <strong>2010</strong>.',
     },
     {
       q: 'Will I lose quality converting AVIF to WebP?',
-      a: 'At quality 80, the visual difference is imperceptible for most images. The conversion does involve re-encoding (AVIF decode → WebP encode), which introduces a small generation loss. Enable lossless mode to avoid any quality reduction — the output will be larger but pixel-perfect.',
+      a: 'At <strong>quality 80</strong>, the difference is likely to be negligible for most images. Note that re-encoding (AVIF to WebP) introduces some amount of <strong>generation loss</strong>, depending on what quality you choose. You may want to consider turning on <strong>lossless mode</strong> to avoid this if image quality is super important to you (this just means the file will be larger, but the output will be <strong>perfectly identical to the input</strong>).',
     },
     {
       q: 'Can AVIF transparency be preserved in WebP?',
-      a: 'Yes. WebP supports alpha transparency, so any transparent areas in your AVIF are carried through to the WebP output. No background fill is applied.',
+      a: 'AVIF to WebP conversions <strong>preserve alpha channels</strong>. If your AVIF has any transparent pixels, they\'ll be preserved. Note that WebP doesn\'t require a solid background color; <strong>alpha channel data is fully supported</strong>.',
     },
   ],
 
