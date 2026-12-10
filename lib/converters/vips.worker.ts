@@ -40,10 +40,14 @@ function hexToRgb(hex: string): [number, number, number] {
   return [parse(full.slice(0, 2)), parse(full.slice(2, 4)), parse(full.slice(4, 6))]
 }
 
+// Kick off WASM init as soon as the worker spawns so the first real
+// conversion doesn't pay the full cold-start cost.
+getVips().catch(() => {})
+
 self.onmessage = async (e: MessageEvent) => {
   const { id, action, fileBuffer, outputFormat, opts, fileName } = e.data as {
     id: string
-    action?: 'convert' | 'extract-gif-frames'
+    action?: 'convert' | 'extract-gif-frames' | 'warmup'
     fileBuffer: ArrayBuffer
     outputFormat: string
     opts: ToolOptions
@@ -53,6 +57,11 @@ self.onmessage = async (e: MessageEvent) => {
   try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const vips: any = await getVips()
+
+    if (action === 'warmup') {
+      self.postMessage({ id, type: 'result', data: new ArrayBuffer(0), fileName: '__warmup__', mimeType: '' })
+      return
+    }
 
     if (action === 'extract-gif-frames') {
       await handleExtractGifFrames(vips, id, fileBuffer, opts)

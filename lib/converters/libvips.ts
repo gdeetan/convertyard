@@ -78,6 +78,13 @@ async function decodeBmpViaCanvas(file: File): Promise<File> {
   return new File([blob], `${baseName}.png`, { type: 'image/png' })
 }
 
+// Pre-import heic2any so its bundled WASM initializes before the first
+// conversion attempt. Without this, the first HEIC decode can fail because
+// the WASM isn't ready when heic2any() is called immediately after import.
+export async function preloadHeic2any(): Promise<void> {
+  await import('heic2any')
+}
+
 export async function libvipsConvert(
   files: File[],
   outputFormat: string,

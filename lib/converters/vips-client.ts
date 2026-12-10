@@ -52,6 +52,27 @@ function getMimeType(outputFormat: string): string {
     : 'image/jpeg'
 }
 
+// Pre-spawn a worker and await its WASM initialization. Call on tool page
+// mount so WASM is ready before the user clicks Convert.
+export function preloadVips(): Promise<void> {
+  return new Promise((resolve) => {
+    acquire().then((slot) => {
+      const { worker } = slot
+      const id = crypto.randomUUID()
+      const handler = (e: MessageEvent) => {
+        if (e.data.id !== id) return
+        worker.removeEventListener('message', handler)
+        release(slot)
+        resolve()
+      }
+      worker.addEventListener('message', handler)
+      worker.postMessage(
+        { id, action: 'warmup', fileBuffer: new ArrayBuffer(0), outputFormat: 'jpg', opts: {}, fileName: '__warmup__' }
+      )
+    }).catch(() => resolve())
+  })
+}
+
 export function convertViaWorker(
   file: File,
   outputFormat: string,
