@@ -1,12 +1,33 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ToolShell } from '@/components/tool-shell/tool-shell'
 import { config } from '@/content/tools/heic-to-png'
 
 export default function Page() {
+  const [engineReady, setEngineReady] = useState(false)
+
+  useEffect(() => {
+    Promise.all([
+      import('@/lib/converters/libvips').then(({ preloadHeic2any }) => preloadHeic2any()),
+      import('@/lib/converters/vips-client').then(({ preloadVips }) => preloadVips()),
+    ])
+      .then(() => setEngineReady(true))
+      .catch(() => setEngineReady(true))
+  }, [])
+
   return (
-    <ToolShell
+    <>
+      {!engineReady && (
+        <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
+          <div className="flex items-center gap-3 rounded-xl border border-border bg-bg-elevated px-4 py-3 text-sm text-fg-muted">
+            <div className="h-2 w-2 animate-pulse rounded-full bg-primary" aria-hidden="true" />
+            Preparing HEIC converter… (downloading ~15 MB, one-time)
+          </div>
+        </div>
+      )}
+      <ToolShell
       config={config}
       afterHowItWorks={
         <section className="mt-4">
@@ -139,5 +160,6 @@ export default function Page() {
         </section>
       }
     />
+    </>
   )
 }
