@@ -13,6 +13,7 @@ interface Props {
   results: (File | null)[]
   options: ToolOptions
   onResultEdit?: (index: number, newFile: File) => void
+  onOptionChange?: (name: string, value: unknown) => void
 }
 
 interface SlotProps extends Props {
@@ -63,6 +64,7 @@ function PreviewSlot({
   initialResult,
   initialOptions,
   onResultEdit,
+  onOptionChange,
   convertFn,
   afterLabel,
 }: {
@@ -71,6 +73,7 @@ function PreviewSlot({
   initialResult: File | null
   initialOptions: ToolOptions
   onResultEdit?: (index: number, newFile: File) => void
+  onOptionChange?: (name: string, value: unknown) => void
   convertFn: PreviewConvertFn
   afterLabel: string
 }) {
@@ -448,7 +451,11 @@ function PreviewSlot({
           max={100}
           step={1}
           value={quality}
-          onChange={(e) => setQuality(parseInt(e.target.value, 10))}
+          onChange={(e) => {
+            const q = parseInt(e.target.value, 10)
+            setQuality(q)
+            onOptionChange?.('quality', q)
+          }}
           className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-border accent-primary"
         />
         <span className="w-10 shrink-0 text-right text-xs tabular-nums text-fg-muted">{quality}</span>
@@ -470,6 +477,7 @@ function ConversionPreview({
   results,
   options,
   onResultEdit,
+  onOptionChange,
   convertFn,
   afterLabel,
   headerLabel,
@@ -506,6 +514,7 @@ function ConversionPreview({
             initialResult={s.result}
             initialOptions={options}
             onResultEdit={onResultEdit}
+            onOptionChange={onOptionChange}
             convertFn={convertFn}
             afterLabel={afterLabel}
           />

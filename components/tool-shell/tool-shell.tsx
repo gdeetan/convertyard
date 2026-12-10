@@ -524,6 +524,7 @@ function ConverterShell({ config, embedded = false, onResults, initialOptions, n
                 files={entries.map(e => e.file)}
                 results={[]}
                 options={options}
+                onOptionChange={handleOptionChange}
               />
             )}
 
@@ -668,6 +669,7 @@ function ConverterShell({ config, embedded = false, onResults, initialOptions, n
                 files={entries.map(e => e.file)}
                 results={[]}
                 options={options}
+                onOptionChange={handleOptionChange}
               />
             )}
             <ProgressList entries={entries} announcement={announcement} gerund={actionGerund} />
@@ -682,6 +684,7 @@ function ConverterShell({ config, embedded = false, onResults, initialOptions, n
                 files={entries.map(e => e.file)}
                 results={entries.map(e => e.result ?? null)}
                 options={options}
+                onOptionChange={handleOptionChange}
                 onResultEdit={(index, newFile) =>
                   dispatch({ type: 'EDIT_RESULT', fileIndex: index, newFile })
                 }

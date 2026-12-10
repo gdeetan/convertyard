@@ -220,6 +220,7 @@ export interface ToolConfig {
     results: (File | null)[]
     options: ToolOptions
     onResultEdit?: (index: number, newFile: File) => void
+    onOptionChange?: (name: string, value: unknown) => void
   }>
   interactivePanel?: React.ComponentType<{
     files: File[]
