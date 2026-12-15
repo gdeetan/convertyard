@@ -1,46 +1,55 @@
-import { dngToPng } from '@/lib/converters/ffmpeg'
+import { rawToPng } from '@/lib/converters/raw-convert'
 import type { ToolConfig } from '@/lib/types'
 
 export const config: ToolConfig = {
   slug: 'raw-to-png',
   title: 'RAW to PNG Converter',
-  subtitle: 'Convert DNG camera RAW files to PNG. Lossless decode, runs in your browser.',
-  bestFor: 'Best for photographers who need a shareable, lossless PNG from a DNG file without opening Lightroom or Photoshop.',
+  subtitle: 'Convert camera RAW files to PNG. Supports CR2, NEF, ARW, RAF, DNG, and more. Runs in your browser.',
+  bestFor: 'Best for photographers who need a shareable, lossless PNG from a RAW file without opening Lightroom or Photoshop.',
   category: 'images',
-  accepts: ['image/x-adobe-dng', 'image/x-dcraw', 'image/x-raw'],
-  acceptsExt: ['.dng'],
+  accepts: [
+    'image/x-adobe-dng',
+    'image/x-canon-cr2',
+    'image/x-canon-cr3',
+    'image/x-nikon-nef',
+    'image/x-nikon-nrw',
+    'image/x-sony-arw',
+    'image/x-fuji-raf',
+    'image/x-olympus-orf',
+    'image/x-panasonic-rw2',
+    'image/x-pentax-pef',
+    'image/x-sigma-x3f',
+    'image/x-samsung-srw',
+    'image/x-raw',
+  ],
+  acceptsExt: ['.dng', '.cr2', '.cr3', '.nef', '.nrw', '.arw', '.raf', '.orf', '.rw2', '.pef', '.x3f', '.srw'],
   outputExt: '.png',
-  convertFn: (files, opts, onProgress, onResult) => dngToPng(files, opts, onProgress, onResult),
-
-  limitationNote: {
-    summary: 'DNG files only',
-    body: 'This tool supports Adobe DNG (.dng) files — the open RAW standard used by Leica, Google Pixel, and cameras that export to DNG. Proprietary formats like CR2 (Canon), NEF (Nikon), ARW (Sony), and RAF (Fuji) are not supported. To convert those, first open them in Lightroom or your camera\'s software and export as DNG.',
-  },
+  convertFn: (files, opts, onProgress, onResult) => rawToPng(files, opts, onProgress, onResult),
 
   faq: [
     {
-      q: 'What is a DNG file?',
-      a: 'DNG (Digital Negative) is an open RAW image format created by Adobe. Unlike proprietary RAW formats (CR2, NEF, ARW), DNG is not tied to a specific camera manufacturer. It is used natively by Leica cameras, Google Pixel phones, and any camera that offers DNG export. Lightroom and Capture One can also convert proprietary RAW files to DNG.',
+      q: 'Which RAW formats are supported?',
+      a: 'This tool supports most major camera RAW formats: DNG (Adobe/Leica/Google Pixel), CR2 and CR3 (Canon), NEF and NRW (Nikon), ARW (Sony), RAF (Fuji), ORF (Olympus), RW2 (Panasonic), PEF (Pentax), X3F (Sigma), and SRW (Samsung). If your file is not accepted, it may be an obscure variant — try exporting as DNG from your camera software first.',
     },
     {
       q: 'Is the PNG output lossless?',
-      a: 'Yes. DNG stores the full sensor data from your camera. Converting to PNG produces a lossless copy of that image data — no further quality is lost in the format conversion step.',
+      a: 'Yes. RAW files store the full sensor data from your camera. Converting to PNG produces a lossless copy of that decoded image — no further quality is lost in the format conversion step.',
     },
     {
-      q: 'Does converting DNG to PNG lose EXIF metadata?',
-      a: 'Most EXIF metadata (camera model, shutter speed, ISO, GPS, etc.) is preserved in the PNG output. Some DNG-specific RAW tags that have no PNG equivalent are dropped, but the standard photographic EXIF fields are retained.',
+      q: 'Does converting RAW to PNG lose EXIF metadata?',
+      a: 'Most EXIF metadata (camera model, shutter speed, ISO, GPS, etc.) is preserved in the PNG output. Some RAW-specific tags that have no PNG equivalent are dropped, but the standard photographic EXIF fields are retained.',
     },
     {
-      q: 'Can I convert multiple DNG files at once?',
-      a: 'Yes. Drop as many DNG files as you need. Each converts separately in your browser and results are available to download individually or as a ZIP.',
+      q: 'Can I convert multiple RAW files at once?',
+      a: 'Yes. Drop as many RAW files as you need. Each converts separately in your browser and results are available to download individually or as a ZIP.',
     },
     {
       q: 'Are my RAW files uploaded anywhere?',
       a: 'Never. Conversion runs entirely in your browser via WebAssembly. Your files never leave your device.',
     },
     {
-      q: 'My CR2 / NEF / ARW file is not accepted — why?',
-      a: 'Proprietary camera RAW formats require manufacturer-specific decoders not available in browser WebAssembly. This tool supports DNG only. To convert CR2, NEF, or ARW files, export them as DNG first using your camera software, Lightroom, or Adobe DNG Converter (free).',
+      q: 'My RAW file is not accepted — why?',
+      a: 'Some proprietary RAW variants use compression schemes not covered by LibRaw. If your file is rejected, export it as DNG first using Adobe DNG Converter (free), Lightroom, or your camera manufacturer\'s software, then drop the DNG here.',
     },
   ],
 
@@ -48,8 +57,8 @@ export const config: ToolConfig = {
   relatedArticles: [],
 
   meta: {
-    title: 'DNG RAW to PNG Converter — ConvertYard',
+    title: 'RAW to PNG Converter — CR2, NEF, ARW, DNG — ConvertYard',
     description:
-      'Convert DNG camera RAW files to PNG in your browser. Lossless decode, EXIF preserved. Batch convert 1,000 DNG files locally — no uploads, no account needed.',
+      'Convert camera RAW files to PNG in your browser. Supports CR2, CR3, NEF, ARW, RAF, ORF, RW2, DNG, and more. Batch convert locally — no uploads, no account needed.',
   },
 }
