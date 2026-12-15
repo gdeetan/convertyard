@@ -31,27 +31,27 @@ export const config: ToolConfig = {
   faq: [
     {
       q: 'Which RAW formats are supported?',
-      a: 'This tool supports most major camera RAW formats: DNG (Adobe/Leica/Google Pixel), CR2 and CR3 (Canon), NEF and NRW (Nikon), ARW (Sony), RAF (Fuji), ORF (Olympus), RW2 (Panasonic), PEF (Pentax), X3F (Sigma), and SRW (Samsung). If your file is not accepted, it may be an obscure variant — try exporting as DNG from your camera software first.',
+      a: 'The current version of the tool can import the majority of RAW file formats available for digital cameras, including NEF and NRW (Nikon), CR2 and CR3 (Canon), ARW (Sony), RAF (Fujifilm), ORF (Olympus), RW2 (Panasonic), PEF (Pentax), X3F (Sigma), SRW (Samsung), and, of course, DNG (from Adobe, Leica, Google Pixel, and others). If you have a RAW file and the tool doesn\'t recognize it, it might be a very special flavor, and you might be able to export in DNG from your camera application instead!',
     },
     {
       q: 'Is the PNG output lossless?',
-      a: 'Yes. RAW files store the full sensor data from your camera. Converting to PNG produces a lossless copy of that decoded image — no further quality is lost in the format conversion step.',
+      a: 'Yes! RAW files hold all of the data captured by the camera\'s sensor, so when you convert that to a PNG (or any other lossless image file type), you\'re simply making a lossless copy of the already decoded image data.',
     },
     {
       q: 'Does converting RAW to PNG lose EXIF metadata?',
-      a: 'Most EXIF metadata (camera model, shutter speed, ISO, GPS, etc.) is preserved in the PNG output. Some RAW-specific tags that have no PNG equivalent are dropped, but the standard photographic EXIF fields are retained.',
+      a: 'Most of the EXIF data (camera model, shutter speed, ISO, GPS, etc.) is embedded in the PNGs. Some of the RAW-specific metadata cannot be embedded in PNGs and is omitted, but most of the standard EXIF data (from most photography cameras) is preserved.',
     },
     {
       q: 'Can I convert multiple RAW files at once?',
-      a: 'Yes. Drop as many RAW files as you need. Each converts separately in your browser and results are available to download individually or as a ZIP.',
+      a: 'Yes. Just upload as many RAW files as you\'d like to convert. Each one gets processed in your browser, and you can download each result on its own or get a zip with all of them in it!',
     },
     {
       q: 'Are my RAW files uploaded anywhere?',
-      a: 'Never. Conversion runs entirely in your browser via WebAssembly. Your files never leave your device.',
+      a: 'No. Nothing leaves your browser — conversion is done using WebAssembly, and your files stay on your local disk.',
     },
     {
       q: 'My RAW file is not accepted — why?',
-      a: 'Some proprietary RAW variants use compression schemes not covered by LibRaw. If your file is rejected, export it as DNG first using Adobe DNG Converter (free), Lightroom, or your camera manufacturer\'s software, then drop the DNG here.',
+      a: 'Some proprietary RAW formats use compression algorithms that are not supported by LibRaw. If your file is not supported, you can convert it to DNG using the free Adobe DNG Converter, or using Lightroom or software provided by your camera manufacturer, and upload the DNG instead.',
     },
   ],
 
