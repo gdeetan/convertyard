@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { imageCompress } from '@/lib/converters/image-compress'
 import { libvipsConvert } from '@/lib/converters/libvips'
+import { rawToPng } from '@/lib/converters/raw-convert'
 import { svgConvert } from '@/lib/converters/svg-convert'
 import { readFileBytes } from '@/lib/utils/materialize-file'
 import type { ConversionResult, ToolOptions } from '@/lib/types'
@@ -178,12 +179,13 @@ function PreviewSlot({
   }, [quality, optionsKey, file, cachedFile, index, onResultEdit, initialOptions, convertFn])
 
   const isHeic = /\.(heic|heif)$/i.test(file.name) || file.type === 'image/heic' || file.type === 'image/heif'
+  const isRaw = /\.(cr2|cr3|nef|nrw|arw|raf|orf|rw2|pef|x3f|srw|dng)$/i.test(file.name)
   const rawOriginalUrl = useObjectUrl(file)
   const compressedUrl = useObjectUrl(currentResult)
   // Browsers can't render HEIC in <img>. Fall back to the decoded result
   // for the "Original" pane so the user sees their photo — the size label
   // still reflects the source file's bytes.
-  const originalUrl = isHeic ? compressedUrl : rawOriginalUrl
+  const originalUrl = (isHeic || isRaw) ? compressedUrl : rawOriginalUrl
 
   // ── Pan drag ──
   const containerRef = useRef<HTMLDivElement>(null)
@@ -441,8 +443,8 @@ function PreviewSlot({
         </div>
       )}
 
-      {/* Quality slider — hidden for PNG (lossless; effort slider was misleading) */}
-      {!(file.type === 'image/png' || /\.png$/i.test(file.name)) && (
+      {/* Quality slider — hidden for lossless outputs (PNG) and RAW inputs */}
+      {!(file.type === 'image/png' || /\.png$/i.test(file.name) || isRaw) && (
       <div className="flex items-center gap-2">
         <span className="w-14 shrink-0 text-xs text-fg-subtle">Quality</span>
         <input
@@ -639,6 +641,17 @@ export function SvgToJpgConversionPreview(props: Props) {
       convertFn={(file, options) => svgConvert([file], 'jpg', options)}
       afterLabel="JPG"
       headerLabel="Before / After JPG preview"
+    />
+  )
+}
+
+export function RawToPngPreview(props: Props) {
+  return (
+    <ConversionPreview
+      {...props}
+      convertFn={(file, options) => rawToPng([file], options)}
+      afterLabel="PNG"
+      headerLabel="RAW → PNG preview"
     />
   )
 }

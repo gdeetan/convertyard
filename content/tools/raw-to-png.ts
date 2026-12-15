@@ -1,4 +1,5 @@
 import { rawToPng } from '@/lib/converters/raw-convert'
+import { RawToPngPreview } from '@/components/image/CompressionPreview'
 import type { ToolConfig } from '@/lib/types'
 
 export const config: ToolConfig = {
@@ -25,6 +26,7 @@ export const config: ToolConfig = {
   acceptsExt: ['.dng', '.cr2', '.cr3', '.nef', '.nrw', '.arw', '.raf', '.orf', '.rw2', '.pef', '.x3f', '.srw'],
   outputExt: '.png',
   convertFn: (files, opts, onProgress, onResult) => rawToPng(files, opts, onProgress, onResult),
+  previewPanel: RawToPngPreview,
 
   faq: [
     {
