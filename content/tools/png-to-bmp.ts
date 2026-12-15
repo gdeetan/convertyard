@@ -27,23 +27,23 @@ export const config: ToolConfig = {
   faq: [
     {
       q: 'Are my PNG files uploaded to convert them?',
-      a: 'No. Conversion runs in your browser via WebAssembly. Your files never leave your device.',
+      a: 'No, all processing is done in your browser using WebAssembly. Your files are never sent anywhere.',
     },
     {
       q: 'Why would I convert PNG to BMP?',
-      a: 'Almost no one should — unless forced to. Specific cases: older Windows applications that only accept BMP input, game modding tools and level editors that require uncompressed textures, industrial machine vision or embedded display drivers with BMP-only APIs, and some legacy print workflows. If your software accepts PNG, use PNG.',
+      a: 'The only situations I can imagine are: older Windows applications that can only accept BMPs, game modding tools and level editors that want uncompressed textures, industrial machine vision or embedded display drivers that talk to an API that only accepts BMPs, some older workflows related to printing, … If the application accepts PNGs, use PNG.',
     },
     {
       q: 'Why are BMP files so much larger than PNG?',
-      a: 'BMP is uncompressed by default — every pixel\'s RGB value is stored directly. PNG uses lossless compression that can reduce file size by 50–80%. A 1920×1080 24-bit BMP is always about 6MB regardless of image content.',
+      a: 'Since a 24-bit BMP is uncompressed (meaning each pixel\'s RGB value is actually stored), a 1920×1080 24-bit BMP will always be approximately 6MB, whereas PNG uses lossy or lossless compression that can result in 50-80% file size reduction depending on the compressibility of your image.',
     },
     {
       q: 'Does BMP support transparency?',
-      a: 'Standard 24-bit BMP does not support an alpha channel. 32-bit BMP technically can, but it is not widely supported by applications that read BMP. If your target application needs transparency, keep using PNG.',
+      a: 'You\'re also asking about alpha channels. 32-bit BMPs have alpha channels, but the alpha channel in a 32-bit BMP is not universally supported. If you need to have an alpha channel, stick with PNG.',
     },
     {
       q: 'Can I convert 1,000 PNG files at once?',
-      a: 'Yes. Drop them all in and ConvertYard processes each one in your browser — no uploads, no server queue. Download all results as a ZIP when done.',
+      a: 'You can upload multiple files to ConvertYard and it will convert them all simultaneously. None of the files will have to be uploaded since the conversion takes place directly in your browser! Once all of the conversions are complete you will be able to download all of the results as a zip archive!',
     },
   ],
 
