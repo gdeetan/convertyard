@@ -33,6 +33,48 @@ function getMimeType(outputFormat: string): string {
     : 'image/jpeg'
 }
 
+// wasm-vips has no BMP buffer saver — encode manually from raw pixels.
+// Produces a 24-bit bottom-up BGR BMP (BITMAPINFOHEADER, BI_RGB).
+function encodeBmp(width: number, height: number, rgbData: Uint8Array): Uint8Array {
+  const rowPad = (4 - (width * 3) % 4) % 4
+  const rowSize = width * 3 + rowPad
+  const pixelDataSize = rowSize * height
+  const fileSize = 54 + pixelDataSize
+  const buf = new ArrayBuffer(fileSize)
+  const view = new DataView(buf)
+  const bytes = new Uint8Array(buf)
+
+  bytes[0] = 0x42; bytes[1] = 0x4d           // 'BM'
+  view.setUint32(2, fileSize, true)
+  view.setUint32(6, 0, true)
+  view.setUint32(10, 54, true)                // pixel data offset
+
+  view.setUint32(14, 40, true)                // BITMAPINFOHEADER size
+  view.setInt32(18, width, true)
+  view.setInt32(22, height, true)             // positive = bottom-up rows
+  view.setUint16(26, 1, true)                 // color planes
+  view.setUint16(28, 24, true)                // bits per pixel
+  view.setUint32(30, 0, true)                 // BI_RGB (no compression)
+  view.setUint32(34, pixelDataSize, true)
+  view.setInt32(38, 2835, true)               // ~72 dpi X
+  view.setInt32(42, 2835, true)               // ~72 dpi Y
+  view.setUint32(46, 0, true)
+  view.setUint32(50, 0, true)
+
+  for (let y = 0; y < height; y++) {
+    const srcY = height - 1 - y               // vips is top-down; BMP bottom-up
+    const dstOff = 54 + y * rowSize
+    const srcOff = srcY * width * 3
+    for (let x = 0; x < width; x++) {
+      bytes[dstOff + x * 3]     = rgbData[srcOff + x * 3 + 2] // B
+      bytes[dstOff + x * 3 + 1] = rgbData[srcOff + x * 3 + 1] // G
+      bytes[dstOff + x * 3 + 2] = rgbData[srcOff + x * 3]     // R
+    }
+  }
+
+  return bytes
+}
+
 function hexToRgb(hex: string): [number, number, number] {
   const h = (hex || '#ffffff').replace('#', '')
   const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h
@@ -96,6 +138,7 @@ self.onmessage = async (e: MessageEvent) => {
       // to drop transparency. Skip for animated (flatten doesn't work on multi-page).
       const dropAlpha =
         (outputFormat === 'jpg' || outputFormat === 'jpeg') ||
+        outputFormat === 'bmp' ||
         ((outputFormat === 'png' || outputFormat === 'avif') &&
           opts.preserveTransparency === false)
       if (dropAlpha && image.hasAlpha() && !isAnimated) {
@@ -352,36 +395,41 @@ self.onmessage = async (e: MessageEvent) => {
           image.delete()
           image = aligned
         }
-        try {
-          outBuffer = image.writeToBuffer(`.${outputFormat}`, encodeOpts) as Uint8Array<ArrayBuffer>
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : ''
-          // Lossless WebP can OOM the WASM heap ("wbuffer_write: write failed")
-          // on large detailed photos even below the 8192px cap. AVIF has the
-          // same failure mode via aom ("av1_create_context_and_bufferpool
-          // failed"). Retry with progressively smaller dimensions.
-          const isWebpOom =
-            outputFormat === 'webp' &&
-            opts.lossless === true &&
-            /wbuffer_write|write failed|unable to encode/i.test(msg)
-          const isAvifOom =
-            outputFormat === 'avif' &&
-            /wbuffer_write|write failed|av1_create_context|bufferpool|unable to encode|Initialization problem/i.test(msg)
-          if (!isWebpOom && !isAvifOom) throw err
-          for (const scale of [0.75, 0.5, 0.35]) {
-            let resized = image.resize(scale)
-            if (outputFormat === 'avif') {
-              const aligned = resized.copyMemory()
-              resized.delete()
-              resized = aligned
-            }
-            try {
-              outBuffer = resized.writeToBuffer(`.${outputFormat}`, encodeOpts) as Uint8Array<ArrayBuffer>
-              resized.delete()
-              break
-            } catch (retryErr) {
-              resized.delete()
-              if (scale === 0.35) throw retryErr
+        // wasm-vips has no BMP buffer saver; encode from raw pixels instead.
+        if (outputFormat === 'bmp') {
+          outBuffer = encodeBmp(image.width, image.height, image.writeToMemory() as Uint8Array) as Uint8Array<ArrayBuffer>
+        } else {
+          try {
+            outBuffer = image.writeToBuffer(`.${outputFormat}`, encodeOpts) as Uint8Array<ArrayBuffer>
+          } catch (err) {
+            const msg = err instanceof Error ? err.message : ''
+            // Lossless WebP can OOM the WASM heap ("wbuffer_write: write failed")
+            // on large detailed photos even below the 8192px cap. AVIF has the
+            // same failure mode via aom ("av1_create_context_and_bufferpool
+            // failed"). Retry with progressively smaller dimensions.
+            const isWebpOom =
+              outputFormat === 'webp' &&
+              opts.lossless === true &&
+              /wbuffer_write|write failed|unable to encode/i.test(msg)
+            const isAvifOom =
+              outputFormat === 'avif' &&
+              /wbuffer_write|write failed|av1_create_context|bufferpool|unable to encode|Initialization problem/i.test(msg)
+            if (!isWebpOom && !isAvifOom) throw err
+            for (const scale of [0.75, 0.5, 0.35]) {
+              let resized = image.resize(scale)
+              if (outputFormat === 'avif') {
+                const aligned = resized.copyMemory()
+                resized.delete()
+                resized = aligned
+              }
+              try {
+                outBuffer = resized.writeToBuffer(`.${outputFormat}`, encodeOpts) as Uint8Array<ArrayBuffer>
+                resized.delete()
+                break
+              } catch (retryErr) {
+                resized.delete()
+                if (scale === 0.35) throw retryErr
+              }
             }
           }
         }
