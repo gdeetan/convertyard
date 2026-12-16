@@ -1,3 +1,4 @@
+import { JpgToSvgPreview } from '@/components/jpg-to-svg/JpgToSvgPreview'
 import { jpgToSvgConvert } from '@/lib/converters/jpg-to-svg'
 import type { ToolConfig } from '@/lib/types'
 
@@ -12,6 +13,8 @@ export const config: ToolConfig = {
   outputExt: '.svg',
   convertFn: (files, opts, onProgress, onResult) =>
     jpgToSvgConvert(files, opts, onProgress, onResult),
+
+  previewPanel: JpgToSvgPreview,
 
   enablePresets: true,
 
