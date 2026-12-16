@@ -2,7 +2,7 @@
 declare module 'imagetracerjs'
 
 import type { ConversionResult, ToolOptions } from '@/lib/types'
-import { optimizeSvg } from './png-to-svg-convert'
+import { medianFilter3x3, normalizeSupersampledSvg, optimizeSvg, scaledSize } from './png-to-svg-convert'
 
 export function binarizeImageData(imageData: ImageData, threshold: number): ImageData {
   const { data } = imageData
@@ -20,31 +20,41 @@ export function binarizeImageData(imageData: ImageData, threshold: number): Imag
   return imageData
 }
 
-async function traceFile(file: File, threshold: number, pathomit: number): Promise<File> {
+async function traceFile(
+  file: File,
+  threshold: number,
+  pathomit: number,
+  previewMaxEdge?: number,
+): Promise<File> {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const ImageTracer = (await import('imagetracerjs')).default
 
   const bitmap = await createImageBitmap(file)
-  const { width, height } = bitmap
+  const base = scaledSize(bitmap.width, bitmap.height, previewMaxEdge)
+  const width = base.width * 2
+  const height = base.height * 2
 
   const canvas = new OffscreenCanvas(width, height)
   const ctx = canvas.getContext('2d')!
-  ctx.drawImage(bitmap, 0, 0)
+  ctx.drawImage(bitmap, 0, 0, width, height)
   bitmap.close()
 
   const imageData = ctx.getImageData(0, 0, width, height)
   binarizeImageData(imageData, threshold)
+  medianFilter3x3(imageData)
 
   let svgStr: string = ImageTracer.imagedataToSVG(imageData, {
     numberofcolors: 2,
     colorsampling: 0,
     ltres: 1,
-    qtres: 1,
+    qtres: 2,
     pathomit,
     scale: 1,
     strokewidth: 1,
+    linefilter: true,
   })
 
+  svgStr = normalizeSupersampledSvg(svgStr, base.width, base.height, width, height)
   svgStr = await optimizeSvg(svgStr)
 
   const name = file.name.replace(/\.(jpe?g|png|webp)$/i, '.svg')
@@ -59,13 +69,14 @@ export async function jpgToSvgConvert(
 ): Promise<ConversionResult[]> {
   const threshold = typeof opts.threshold === 'number' ? opts.threshold : 128
   const pathomit = typeof opts.pathomit === 'number' ? opts.pathomit : 8
+  const previewMaxEdge = typeof opts.previewMaxEdge === 'number' ? opts.previewMaxEdge : undefined
   const results: ConversionResult[] = []
 
   for (let i = 0; i < files.length; i++) {
     onProgress?.(i, 10)
     try {
       onProgress?.(i, 40)
-      const out = await traceFile(files[i], threshold, pathomit)
+      const out = await traceFile(files[i], threshold, pathomit, previewMaxEdge)
       onProgress?.(i, 100)
       results.push(out)
       onResult?.(i, out)

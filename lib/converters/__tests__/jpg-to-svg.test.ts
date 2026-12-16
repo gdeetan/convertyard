@@ -35,9 +35,11 @@ vi.mock('imagetracerjs', () => ({
   },
 }))
 
-// Mock optimizeSvg (svgo may not load in node)
 vi.mock('../png-to-svg-convert', () => ({
   optimizeSvg: vi.fn().mockImplementation((svg: string) => Promise.resolve(svg)),
+  medianFilter3x3: vi.fn().mockImplementation((imageData: ImageData) => imageData),
+  normalizeSupersampledSvg: vi.fn().mockImplementation((svg: string) => svg),
+  scaledSize: vi.fn().mockImplementation((w: number, h: number) => ({ width: w, height: h })),
 }))
 
 describe('binarizeImageData', () => {
@@ -134,6 +136,20 @@ describe('jpgToSvgConvert', () => {
     })
     expect(progress.some(([i, pct]) => i === 0 && pct === 10)).toBe(true)
     expect(progress.some(([i, pct]) => i === 0 && pct === 100)).toBe(true)
+  })
+
+  it('calls medianFilter3x3 during conversion', async () => {
+    const { medianFilter3x3 } = await import('../png-to-svg-convert')
+    const files = [new File(['fake'], 'logo.jpg', { type: 'image/jpeg' })]
+    await jpgToSvgConvert(files, { threshold: 128, pathomit: 8 })
+    expect(vi.mocked(medianFilter3x3)).toHaveBeenCalledOnce()
+  })
+
+  it('calls normalizeSupersampledSvg during conversion', async () => {
+    const { normalizeSupersampledSvg } = await import('../png-to-svg-convert')
+    const files = [new File(['fake'], 'logo.jpg', { type: 'image/jpeg' })]
+    await jpgToSvgConvert(files, { threshold: 128, pathomit: 8 })
+    expect(vi.mocked(normalizeSupersampledSvg)).toHaveBeenCalledOnce()
   })
 
   it('catches errors per-file and continues', async () => {
