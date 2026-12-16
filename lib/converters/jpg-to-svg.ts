@@ -30,6 +30,7 @@ async function traceFile(file: File, threshold: number, pathomit: number): Promi
   const canvas = new OffscreenCanvas(width, height)
   const ctx = canvas.getContext('2d')!
   ctx.drawImage(bitmap, 0, 0)
+  bitmap.close()
 
   const imageData = ctx.getImageData(0, 0, width, height)
   binarizeImageData(imageData, threshold)

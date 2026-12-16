@@ -48,6 +48,7 @@ export const ALL_TOOLS: CatalogTool[] = [
   { slug: 'svg-to-jpg',   title: 'SVG to JPG',   description: 'Convert SVG to JPG at any resolution with custom background colour.', category: 'images', status: 'live' },
   { slug: 'svg-to-webp',  title: 'SVG to WebP',  description: 'Rasterise SVG to WebP for smallest web-ready output.', category: 'images', status: 'live' },
   { slug: 'png-to-svg',   title: 'PNG to SVG',   description: 'Vectorise logos and icons from PNG using browser-side tracing.', category: 'images', status: 'live' },
+  { slug: 'jpg-to-svg',   title: 'JPG to SVG',   description: 'Trace JPGs, PNGs, or WebP to scalable SVG paths — batch 1,000+ files in your browser.', category: 'images', status: 'live' },
   { slug: 'jpg-to-tiff',  title: 'JPG to TIFF',  description: 'Convert JPG to lossless TIFF for print and archival workflows.', category: 'images', status: 'live' },
   { slug: 'jpg-to-bmp',   title: 'JPG to BMP',   description: 'Convert JPG to uncompressed BMP for legacy software pipelines.', category: 'images', status: 'live' },
   { slug: 'png-to-tiff',  title: 'PNG to TIFF',  description: 'PNG to TIFF for print handoff — alpha transparency preserved.', category: 'images', status: 'live' },
