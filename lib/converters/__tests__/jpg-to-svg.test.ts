@@ -7,8 +7,8 @@ function makeImageData(pixels: number[][]): ImageData {
   return { data, width: pixels.length, height: 1 } as unknown as ImageData
 }
 
-// Mock createImageBitmap — returns an object with width/height
-vi.stubGlobal('createImageBitmap', vi.fn().mockResolvedValue({ width: 2, height: 2 }))
+// Mock createImageBitmap — returns an object with width/height and close()
+vi.stubGlobal('createImageBitmap', vi.fn().mockResolvedValue({ width: 2, height: 2, close: vi.fn() }))
 
 // Mock OffscreenCanvas with a canvas that returns fixed ImageData
 const mockGetImageData = vi.fn().mockReturnValue(
@@ -103,7 +103,7 @@ describe('jpgToSvgConvert', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     // Restore default mocks after clearAllMocks wipes return values
-    vi.mocked(globalThis.createImageBitmap).mockResolvedValue({ width: 2, height: 2 } as ImageBitmap)
+    vi.mocked(globalThis.createImageBitmap).mockResolvedValue({ width: 2, height: 2, close: vi.fn() } as unknown as ImageBitmap)
     mockGetImageData.mockReturnValue(
       makeImageData([[50, 50, 50, 255], [200, 200, 200, 255], [50, 50, 50, 255], [200, 200, 200, 255]])
     )
@@ -140,7 +140,7 @@ describe('jpgToSvgConvert', () => {
     const createImageBitmapMock = vi.mocked(globalThis.createImageBitmap)
     createImageBitmapMock
       .mockRejectedValueOnce(new Error('decode failed'))
-      .mockResolvedValueOnce({ width: 2, height: 2 } as ImageBitmap)
+      .mockResolvedValueOnce({ width: 2, height: 2, close: vi.fn() } as unknown as ImageBitmap)
 
     const files = [
       new File(['bad'], 'bad.jpg', { type: 'image/jpeg' }),
