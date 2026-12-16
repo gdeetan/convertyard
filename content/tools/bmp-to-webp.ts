@@ -67,23 +67,23 @@ export const config: ToolConfig = {
   faq: [
     {
       q: 'Are my BMP files uploaded to convert them?',
-      a: 'No. Conversion runs entirely in your browser using WebAssembly. Your files never leave your device.',
+      a: 'No, the conversion runs entirely in your browser using <strong>WebAssembly technology</strong>, and <strong>none of your files will ever leave your device</strong>.',
     },
     {
       q: 'How does WebP compare to BMP?',
-      a: 'BMP is uncompressed — every pixel stored raw. WebP uses modern lossy or lossless compression. At quality 80, expect 10–50x smaller files than the original BMP. A 6MB BMP photo typically becomes 150–400KB as WebP. Lossless WebP is still typically 3–5x smaller than BMP.',
+      a: 'BMP is <strong>uncompressed</strong> and stores each pixel completely. WebP compresses the data using more modern <strong>lossless or lossy compression algorithms</strong>. Depending on the quality (80 in this case), compressed WebP files will be <strong>10–50 times smaller</strong> than the original BMP — a <strong>6 MB BMP</strong> might compress down to a <strong>150–400 KB WebP</strong> file. Using WebP\'s lossless algorithm, files are typically still <strong>3–5 times smaller</strong> than BMP.',
     },
     {
       q: 'When should I choose WebP over AVIF for BMP conversion?',
-      a: 'WebP has broader software support than AVIF — it works in image editing apps, CMS platforms, and CDNs that predate 2022. If your target environment definitely supports AVIF, it will give you slightly smaller files. If you are not sure, WebP is the safer choice and still dramatically smaller than BMP.',
+      a: 'As WebP is now supported by <strong>nearly all web browsers</strong> (Chrome, Edge, Firefox, Safari), you will be able to use it on <strong>over 97% of websites</strong>. <a href="/bmp-to-avif/">AVIF</a> will result in slightly smaller files, but not all software — most likely including image editing tools and Content Management Systems — supported AVIF in 2022, so use WebP if you\'re unsure.',
     },
     {
-      q: 'Does WebP support all browsers?',
-      a: 'WebP is supported in all modern browsers: Chrome, Edge, Firefox, and Safari (since version 14, 2020). That covers over 97% of global web traffic. For desktop software or services that do not support WebP, convert to JPG instead.',
+      q: 'Does WebP work in all browsers?',
+      a: 'WebP is supported in <strong>modern browsers (Chrome, Firefox, Safari, Edge) since at least 2020</strong> (Safari since version 14). That\'s around <strong>97% of web traffic</strong>. If the target environment isn\'t web or isn\'t compatible with WebP, you may want to use <a href="/bmp-to-jpg/">JPG</a> instead.',
     },
     {
-      q: 'Can I batch convert 1,000 BMP files at once?',
-      a: 'Yes. Drop them all in and ConvertYard processes them in your browser — no uploads, no server queue. BMP files are large in memory so large batches may take time. Download all results as a single ZIP when done.',
+      q: 'Can I batch convert BMP files?',
+      a: 'Yes, you can <strong>upload a folder full of BMP files</strong>. They are relatively large files, so processing a large batch might take some time. You can <strong>download all the converted files in a ZIP file</strong>.',
     },
   ],
 
