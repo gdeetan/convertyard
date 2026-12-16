@@ -1,11 +1,44 @@
-import { describe, it, expect } from 'vitest'
-import { binarizeImageData } from '../jpg-to-svg'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { binarizeImageData, jpgToSvgConvert } from '../jpg-to-svg'
 
 function makeImageData(pixels: number[][]): ImageData {
   // pixels is array of [r, g, b, a] tuples
   const data = new Uint8ClampedArray(pixels.flat())
   return { data, width: pixels.length, height: 1 } as unknown as ImageData
 }
+
+// Mock createImageBitmap — returns an object with width/height
+vi.stubGlobal('createImageBitmap', vi.fn().mockResolvedValue({ width: 2, height: 2 }))
+
+// Mock OffscreenCanvas with a canvas that returns fixed ImageData
+const mockGetImageData = vi.fn().mockReturnValue(
+  makeImageData([[50, 50, 50, 255], [200, 200, 200, 255], [50, 50, 50, 255], [200, 200, 200, 255]])
+)
+const mockPutImageData = vi.fn()
+const mockDrawImage = vi.fn()
+vi.stubGlobal('OffscreenCanvas', vi.fn().mockImplementation(function () {
+  return {
+    width: 2,
+    height: 2,
+    getContext: () => ({
+      drawImage: mockDrawImage,
+      getImageData: mockGetImageData,
+      putImageData: mockPutImageData,
+    }),
+  }
+}))
+
+// Mock imagetracerjs
+vi.mock('imagetracerjs', () => ({
+  default: {
+    imagedataToSVG: vi.fn().mockReturnValue('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>'),
+  },
+}))
+
+// Mock optimizeSvg (svgo may not load in node)
+vi.mock('../png-to-svg-convert', () => ({
+  optimizeSvg: vi.fn().mockImplementation((svg: string) => Promise.resolve(svg)),
+}))
 
 describe('binarizeImageData', () => {
   it('turns a dark pixel (luminance < threshold) to black opaque', () => {
@@ -63,5 +96,58 @@ describe('binarizeImageData', () => {
     const result = binarizeImageData(input, 128)
     expect(result.data[3]).toBe(255)  // pixel 0: dark → opaque
     expect(result.data[7]).toBe(0)    // pixel 1: light → transparent
+  })
+})
+
+describe('jpgToSvgConvert', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    // Restore default mocks after clearAllMocks wipes return values
+    vi.mocked(globalThis.createImageBitmap).mockResolvedValue({ width: 2, height: 2 } as ImageBitmap)
+    mockGetImageData.mockReturnValue(
+      makeImageData([[50, 50, 50, 255], [200, 200, 200, 255], [50, 50, 50, 255], [200, 200, 200, 255]])
+    )
+  })
+
+  it('returns one result per input file', async () => {
+    const files = [
+      new File(['fake'], 'logo.jpg', { type: 'image/jpeg' }),
+      new File(['fake'], 'icon.png', { type: 'image/png' }),
+    ]
+    const results = await jpgToSvgConvert(files, { threshold: 128, pathomit: 8 })
+    expect(results).toHaveLength(2)
+  })
+
+  it('output files have .svg extension and image/svg+xml type', async () => {
+    const files = [new File(['fake'], 'logo.jpg', { type: 'image/jpeg' })]
+    const results = await jpgToSvgConvert(files, { threshold: 128, pathomit: 8 })
+    const file = results[0] as File
+    expect(file.name).toBe('logo.svg')
+    expect(file.type).toBe('image/svg+xml')
+  })
+
+  it('reports progress for each file', async () => {
+    const progress: Array<[number, number]> = []
+    const files = [new File(['fake'], 'a.jpg', { type: 'image/jpeg' })]
+    await jpgToSvgConvert(files, { threshold: 128, pathomit: 8 }, (i, pct) => {
+      progress.push([i, pct])
+    })
+    expect(progress.some(([i, pct]) => i === 0 && pct === 10)).toBe(true)
+    expect(progress.some(([i, pct]) => i === 0 && pct === 100)).toBe(true)
+  })
+
+  it('catches errors per-file and continues', async () => {
+    const createImageBitmapMock = vi.mocked(globalThis.createImageBitmap)
+    createImageBitmapMock
+      .mockRejectedValueOnce(new Error('decode failed'))
+      .mockResolvedValueOnce({ width: 2, height: 2 } as ImageBitmap)
+
+    const files = [
+      new File(['bad'], 'bad.jpg', { type: 'image/jpeg' }),
+      new File(['good'], 'good.jpg', { type: 'image/jpeg' }),
+    ]
+    const results = await jpgToSvgConvert(files, { threshold: 128, pathomit: 8 })
+    expect(results[0]).toBeInstanceOf(Error)
+    expect(results[1]).toBeInstanceOf(File)
   })
 })

@@ -1,4 +1,8 @@
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+declare module 'imagetracerjs'
+
 import type { ConversionResult, ToolOptions } from '@/lib/types'
+import { optimizeSvg } from './png-to-svg-convert'
 
 export function binarizeImageData(imageData: ImageData, threshold: number): ImageData {
   const { data } = imageData
@@ -16,11 +20,61 @@ export function binarizeImageData(imageData: ImageData, threshold: number): Imag
   return imageData
 }
 
+async function traceFile(file: File, threshold: number, pathomit: number): Promise<File> {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const ImageTracer = (await import('imagetracerjs')).default
+
+  const bitmap = await createImageBitmap(file)
+  const { width, height } = bitmap
+
+  const canvas = new OffscreenCanvas(width, height)
+  const ctx = canvas.getContext('2d')!
+  ctx.drawImage(bitmap, 0, 0)
+
+  const imageData = ctx.getImageData(0, 0, width, height)
+  binarizeImageData(imageData, threshold)
+
+  let svgStr: string = ImageTracer.imagedataToSVG(imageData, {
+    numberofcolors: 2,
+    colorsampling: 0,
+    ltres: 1,
+    qtres: 1,
+    pathomit,
+    scale: 1,
+    strokewidth: 1,
+  })
+
+  svgStr = await optimizeSvg(svgStr)
+
+  const name = file.name.replace(/\.(jpe?g|png|webp)$/i, '.svg')
+  return new File([svgStr], name, { type: 'image/svg+xml' })
+}
+
 export async function jpgToSvgConvert(
-  _files: File[],
-  _opts: ToolOptions,
-  _onProgress?: (fileIndex: number, pct: number) => void,
-  _onResult?: (fileIndex: number, result: ConversionResult) => void,
+  files: File[],
+  opts: ToolOptions,
+  onProgress?: (fileIndex: number, pct: number) => void,
+  onResult?: (fileIndex: number, result: ConversionResult) => void,
 ): Promise<ConversionResult[]> {
-  throw new Error('not implemented')
+  const threshold = typeof opts.threshold === 'number' ? opts.threshold : 128
+  const pathomit = typeof opts.pathomit === 'number' ? opts.pathomit : 8
+  const results: ConversionResult[] = []
+
+  for (let i = 0; i < files.length; i++) {
+    onProgress?.(i, 10)
+    try {
+      onProgress?.(i, 40)
+      const out = await traceFile(files[i], threshold, pathomit)
+      onProgress?.(i, 100)
+      results.push(out)
+      onResult?.(i, out)
+    } catch (err) {
+      onProgress?.(i, 100)
+      const error = err instanceof Error ? err : new Error(String(err))
+      results.push(error)
+      onResult?.(i, error)
+    }
+  }
+
+  return results
 }
