@@ -13,6 +13,8 @@ export const config: ToolConfig = {
   convertFn: (files, opts, onProgress, onResult) =>
     jpgToSvgConvert(files, opts, onProgress, onResult),
 
+  enablePresets: true,
+
   options: [
     {
       type: 'slider',
@@ -33,6 +35,25 @@ export const config: ToolConfig = {
       step: 1,
       default: 8,
       hint: 'Removes tiny isolated paths. Increase if output has noise from JPEG compression artifacts.',
+    },
+  ],
+
+  howItWorks: [
+    {
+      label: 'Open your image',
+      desc: 'Drop a JPG, PNG, or WebP file. Works best on logos, icons, and line art with a white or transparent background.',
+    },
+    {
+      label: 'Adjust the threshold',
+      desc: "The threshold controls how dark a pixel must be to become a traced path. 128 works for most high-contrast art.",
+    },
+    {
+      label: 'Click Convert',
+      desc: 'The image is binarized and traced entirely in your browser — nothing is uploaded.',
+    },
+    {
+      label: 'Download',
+      desc: 'Download your SVG files individually or as a ZIP for batches.',
     },
   ],
 
@@ -69,6 +90,6 @@ export const config: ToolConfig = {
   meta: {
     title: 'JPG to SVG Converter — ConvertYard',
     description:
-      'Convert JPG, PNG, or WebP to SVG in your browser. Single-color vector tracing for logos, icons, and laser cutters. Batch 1,000+ files — no uploads, no account.',
+      'Convert JPG, PNG, or WebP to SVG in your browser. Traces logos, icons, and laser-cutter art. Batch 1,000+ files — no uploads, no account.',
   },
 }
