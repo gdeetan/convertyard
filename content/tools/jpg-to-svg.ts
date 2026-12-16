@@ -1,0 +1,74 @@
+import { jpgToSvgConvert } from '@/lib/converters/jpg-to-svg'
+import type { ToolConfig } from '@/lib/types'
+
+export const config: ToolConfig = {
+  slug: 'jpg-to-svg',
+  title: 'JPG to SVG Converter',
+  subtitle: 'Trace logos and icons into scalable SVG paths. Works best on simple, high-contrast art.',
+  bestFor: 'Best for converting logos, QR codes, and line art to scalable SVG for web, print, or laser cutting.',
+  category: 'images',
+  accepts: ['image/jpeg', 'image/png', 'image/webp'],
+  acceptsExt: ['.jpg', '.jpeg', '.png', '.webp'],
+  outputExt: '.svg',
+  convertFn: (files, opts, onProgress, onResult) =>
+    jpgToSvgConvert(files, opts, onProgress, onResult),
+
+  options: [
+    {
+      type: 'slider',
+      name: 'threshold',
+      label: 'Threshold',
+      min: 0,
+      max: 255,
+      step: 1,
+      default: 128,
+      hint: "Controls what counts as 'dark'. Lower = more paths traced; higher = only the darkest areas.",
+    },
+    {
+      type: 'slider',
+      name: 'pathomit',
+      label: 'Remove specks',
+      min: 1,
+      max: 20,
+      step: 1,
+      default: 8,
+      hint: 'Removes tiny isolated paths. Increase if output has noise from JPEG compression artifacts.',
+    },
+  ],
+
+  faq: [
+    {
+      q: 'What is an SVG file?',
+      a: 'SVG (Scalable Vector Graphics) is a vector image format made up of paths and shapes rather than pixels. SVG files <strong>scale to any size without losing quality</strong>, can be edited path-by-path in Inkscape or Adobe Illustrator, and are tiny for simple graphics.',
+    },
+    {
+      q: 'What kinds of images work well?',
+      a: 'This tool works best with <strong>logos, icons, QR codes, scanned signatures, stamps, and line art</strong>. High contrast is key — a black logo on a white background traces cleanly. Complex illustrations or images with gradients will produce many small paths.',
+    },
+    {
+      q: 'Can I use this for a Glowforge or laser cutter?',
+      a: 'Yes. Laser cutters and engravers require SVG vector paths. This tool produces <strong>single-color traced paths</strong> suitable for laser cutting or engraving. Set the threshold to separate the lines you want to cut from the background.',
+    },
+    {
+      q: 'Why does my photo look bad as an SVG?',
+      a: "Photos have millions of pixel-level tonal variations. The tracer maps these to <strong>thousands of tiny paths</strong> that don't scale well and produce huge, slow-loading SVG files. This tool is designed for logos and line art, not photographs.",
+    },
+    {
+      q: 'The output is single color. Can I get a colored SVG?',
+      a: 'Single-color (black paths on transparent) is intentional for maximum compatibility with laser cutters, embroidery software, and vector editors. For multi-color tracing, try the <a href="/png-to-svg/">PNG to SVG</a> tool.',
+    },
+    {
+      q: 'Are my files uploaded to a server?',
+      a: 'No. All tracing and binarization runs <strong>entirely in your browser via JavaScript</strong>. Files never leave your device.',
+    },
+  ],
+
+  relatedTools: ['png-to-svg', 'jpg-to-png', 'svg-to-png', 'favicon-generator'],
+  relatedArticles: [],
+
+  meta: {
+    title: 'JPG to SVG Converter — ConvertYard',
+    description:
+      'Convert JPG, PNG, or WebP to SVG in your browser. Single-color vector tracing for logos, icons, and laser cutters. Batch 1,000+ files — no uploads, no account.',
+  },
+}
