@@ -98,7 +98,7 @@ export const config: ToolConfig = {
   relatedArticles: [],
 
   meta: {
-    title: 'JPG to SVG Converter — ConvertYard',
+    title: 'JPG to SVG Converter - Nothing Uploads',
     description:
       'Convert JPG, PNG, or WebP to SVG in your browser. Traces logos, icons, and laser-cutter art. Batch 1,000+ files — no uploads, no account needed.',
   },
