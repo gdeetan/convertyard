@@ -24,6 +24,7 @@ async function traceFile(
   file: File,
   threshold: number,
   pathomit: number,
+  colorMode: boolean,
   previewMaxEdge?: number,
 ): Promise<File> {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -40,19 +41,16 @@ async function traceFile(
   bitmap.close()
 
   const imageData = ctx.getImageData(0, 0, width, height)
-  binarizeImageData(imageData, threshold)
+  if (!colorMode) {
+    binarizeImageData(imageData, threshold)
+  }
   medianFilter3x3(imageData)
 
-  let svgStr: string = ImageTracer.imagedataToSVG(imageData, {
-    numberofcolors: 2,
-    colorsampling: 0,
-    ltres: 1,
-    qtres: 2,
-    pathomit,
-    scale: 1,
-    strokewidth: 1,
-    linefilter: true,
-  })
+  const tracerOpts = colorMode
+    ? { numberofcolors: 16, colorsampling: 2, ltres: 1, qtres: 2, pathomit, scale: 1, strokewidth: 1, linefilter: true }
+    : { numberofcolors: 2, colorsampling: 0, ltres: 1, qtres: 2, pathomit, scale: 1, strokewidth: 1, linefilter: true }
+
+  let svgStr: string = ImageTracer.imagedataToSVG(imageData, tracerOpts)
 
   svgStr = normalizeSupersampledSvg(svgStr, base.width, base.height, width, height)
   svgStr = await optimizeSvg(svgStr)
@@ -69,6 +67,7 @@ export async function jpgToSvgConvert(
 ): Promise<ConversionResult[]> {
   const threshold = typeof opts.threshold === 'number' ? opts.threshold : 128
   const pathomit = typeof opts.pathomit === 'number' ? opts.pathomit : 8
+  const colorMode = opts.color === true
   const previewMaxEdge = typeof opts.previewMaxEdge === 'number' ? opts.previewMaxEdge : undefined
   const results: ConversionResult[] = []
 
@@ -76,7 +75,7 @@ export async function jpgToSvgConvert(
     onProgress?.(i, 10)
     try {
       onProgress?.(i, 40)
-      const out = await traceFile(files[i], threshold, pathomit, previewMaxEdge)
+      const out = await traceFile(files[i], threshold, pathomit, colorMode, previewMaxEdge)
       onProgress?.(i, 100)
       results.push(out)
       onResult?.(i, out)

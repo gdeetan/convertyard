@@ -20,6 +20,13 @@ export const config: ToolConfig = {
 
   options: [
     {
+      type: 'toggle',
+      name: 'color',
+      label: 'Color output',
+      default: false,
+      hint: 'Traces up to 16 colors from the image. Great for colored logos. Turn off for single-color laser cutting or line art.',
+    },
+    {
       type: 'slider',
       name: 'threshold',
       label: 'Threshold',
@@ -27,7 +34,7 @@ export const config: ToolConfig = {
       max: 255,
       step: 1,
       default: 128,
-      hint: "Controls what counts as 'dark'. Lower = more paths traced; higher = only the darkest areas.",
+      hint: "Controls what counts as 'dark'. Lower = more paths traced; higher = only the darkest areas. Only applies when Color output is off.",
     },
     {
       type: 'slider',
@@ -78,8 +85,8 @@ export const config: ToolConfig = {
       a: "Photos have millions of pixel-level tonal variations. The tracer maps these to <strong>thousands of tiny paths</strong> that don't scale well and produce huge, slow-loading SVG files. This tool is designed for logos and line art, not photographs.",
     },
     {
-      q: 'The output is single color. Can I get a colored SVG?',
-      a: 'Single-color (black paths on transparent) is intentional for maximum compatibility with laser cutters, embroidery software, and vector editors. For multi-color tracing, try the <a href="/png-to-svg/">PNG to SVG</a> tool.',
+      q: 'Can I get a colored SVG from a colored logo?',
+      a: 'Yes — enable <strong>Color output</strong> in the options. The tracer will sample up to 16 colors from your image and produce a multi-color SVG. For single-color output (e.g., laser cutting), leave Color output off and adjust the Threshold slider.',
     },
     {
       q: 'Are my files uploaded to a server?',

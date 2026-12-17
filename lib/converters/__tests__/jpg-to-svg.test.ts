@@ -152,6 +152,28 @@ describe('jpgToSvgConvert', () => {
     expect(vi.mocked(normalizeSupersampledSvg)).toHaveBeenCalledOnce()
   })
 
+  it('uses 16 colors and skips binarization when color mode is enabled', async () => {
+    const ImageTracerMod = await import('imagetracerjs')
+    const imagedataToSVGSpy = vi.mocked(ImageTracerMod.default.imagedataToSVG)
+    const files = [new File(['fake'], 'logo.jpg', { type: 'image/jpeg' })]
+    await jpgToSvgConvert(files, { threshold: 128, pathomit: 8, color: true })
+    expect(imagedataToSVGSpy).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ numberofcolors: 16, colorsampling: 2 }),
+    )
+  })
+
+  it('uses 2 colors and binarizes when color mode is off', async () => {
+    const ImageTracerMod = await import('imagetracerjs')
+    const imagedataToSVGSpy = vi.mocked(ImageTracerMod.default.imagedataToSVG)
+    const files = [new File(['fake'], 'logo.jpg', { type: 'image/jpeg' })]
+    await jpgToSvgConvert(files, { threshold: 128, pathomit: 8, color: false })
+    expect(imagedataToSVGSpy).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ numberofcolors: 2, colorsampling: 0 }),
+    )
+  })
+
   it('catches errors per-file and continues', async () => {
     const createImageBitmapMock = vi.mocked(globalThis.createImageBitmap)
     createImageBitmapMock
