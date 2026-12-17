@@ -87,6 +87,13 @@ describe('binarizeImageData', () => {
     expect(result.data[3]).toBe(255) // should be black (opaque)
   })
 
+  it('preserves fully transparent pixels unchanged', () => {
+    // A=0 pixel with dark RGB — should not become black
+    const input = makeImageData([[0, 0, 0, 0]])
+    const result = binarizeImageData(input, 128)
+    expect(result.data[3]).toBe(0)
+  })
+
   it('mutates the passed ImageData in place and returns it', () => {
     const input = makeImageData([[50, 50, 50, 255]])
     const result = binarizeImageData(input, 128)

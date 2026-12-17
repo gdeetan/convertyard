@@ -7,6 +7,7 @@ import { medianFilter3x3, normalizeSupersampledSvg, optimizeSvg, scaledSize } fr
 export function binarizeImageData(imageData: ImageData, threshold: number): ImageData {
   const { data } = imageData
   for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] === 0) continue
     const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2])
     if (lum < threshold) {
       data[i] = 0
